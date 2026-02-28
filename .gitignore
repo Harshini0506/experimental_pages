@@ -23,6 +23,10 @@ frontend/fe1-complaints/.env
 */.env
 
 
+.keys.txt
+*.keys.txt.*
+*/.keys.txt
+
 .venv
 *.venv.*
 */.venv
