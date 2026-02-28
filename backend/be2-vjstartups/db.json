@@ -1,0 +1,109 @@
+{
+  "problems": [
+    {
+      "_id": "643703aa-3ded-4bed-86ac-9a70fc1b307e",
+      "problemId": "1",
+      "title": "AI-Powered Mental Health Support for College Students",
+      "briefparagraph": "College students are facing rising levels of stress, anxiety, and depression, but campus counseling services are often overloaded and inaccessible. Many students delay or avoid seeking help due to stigma, long wait times, or cost. A scalable, private, and affordable digital mental health support system is urgently needed.",
+      "description": "College students today experience academic pressure, financial stress, social isolation, and uncertainty about careers. According to campus surveys, many report chronic anxiety and burnout, especially during exams and placement seasons.\r\n\r\nWhile universities provide counseling services, these services are frequently overwhelmed, leading to long wait times (2–4 weeks in many institutions). Students often try self-help methods like meditation apps, YouTube videos, or talking to friends, but these are inconsistent and not personalized.\r\n\r\nThe intensity of the problem peaks during exam periods, internships, and final-year placements. Students urgently need 24/7, stigma-free, private access to mental health support that is affordable and tailored to student life. Without intervention, consequences include academic decline, dropouts, substance abuse, and in extreme cases, self-harm.",
+      "marketSize": "The global digital mental health market is projected to exceed $20B+ annually within the next few years, with the student segment representing a multi-billion-dollar opportunity.",
+      "existingSolutions": "Headspace, Calm, BetterHelp, Talkspace, Wysa, Campus counseling centers",
+      "currentGaps": "Generic content not tailored to academic stress\r\n\r\nHigh subscription costs\r\n\r\nLimited real-time crisis detection\r\n\r\nLong wait times for human therapists\r\n\r\nLack of integration with campus systems\r\n\r\nLimited culturally contextual support in some regions\r\n\r\nExisting solutions either lack personalization, affordability, or scalability within university ecosystems.",
+      "targetCustomers": "College students (undergraduate & postgraduate), especially those in high-pressure academic environments",
+      "image": "https://res.cloudinary.com/duqzcae9c/image/upload/v1772220891/problems/lubqyomeoir84adfuvax.jpg",
+      "upvotes": 0,
+      "comments": [
+        {
+          "commentId": "1772220906632",
+          "text": "yes\n",
+          "name": "Student One",
+          "email": "student1.demo@vjstartup.com",
+          "createdAt": "2026-02-27T19:35:06.633Z",
+          "likes": 1,
+          "likedBy": [
+            "student1.demo@vjstartup.com"
+          ],
+          "replies": [
+            {
+              "replyId": "1772222242322",
+              "text": "yes",
+              "name": "Student Two",
+              "email": "student2.demo@vjstartup.com",
+              "createdAt": "2026-02-27T19:57:22.322Z",
+              "likes": 0,
+              "likedBy": []
+            }
+          ]
+        }
+      ],
+      "background": "WHO reports that anxiety and depression are leading causes of illness among young adults.\r\n\r\nSurveys show 40%+ college students report persistent feelings of sadness or hopelessness.\r\n\r\nMany universities have 1 counselor per 1,500–3,000 students.\r\n\r\nStudies indicate students wait weeks before accessing professional help.\r\n\r\nResearch Sources:\r\n\r\nWHO Mental Health Reports\r\n\r\nAmerican College Health Association (ACHA) Surveys\r\n\r\nNational Mental Health Surveys (India & US)",
+      "scalability": "Over 235 million college students globally\r\n\r\nHigh prevalence in India, US, UK, Canada, and Australia\r\n\r\nRapidly increasing post-pandemic\r\n\r\nThis problem affects tens of millions of students annually.",
+      "addedByName": "Student One",
+      "addedByEmail": "student1.demo@vjstartup.com",
+      "collaborators": [],
+      "tags": [
+        "Healthcare",
+        "Technology",
+        "Mental Health",
+        "Education"
+      ],
+      "createdAt": "2026-02-27T19:34:53.815Z",
+      "updatedAt": "2026-02-27T19:57:22.326Z"
+    },
+    {
+      "_id": "68a7d66d-0485-42fc-9511-ba28bf9f8b36",
+      "problemId": "2",
+      "title": "aa",
+      "briefparagraph": "aa",
+      "description": "aa",
+      "marketSize": "aa",
+      "existingSolutions": "Headspace, Calm, BetterHelp, Talkspace, Wysa, Campus counseling centers",
+      "currentGaps": "gij",
+      "targetCustomers": "a",
+      "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=400",
+      "upvotes": 1,
+      "comments": [],
+      "background": "aaaa",
+      "scalability": "aa",
+      "addedByName": "Student One",
+      "addedByEmail": "student1.demo@vjstartup.com",
+      "collaborators": [],
+      "tags": [
+        "Healthcare",
+        "Technology",
+        "Mental Health",
+        "Education"
+      ],
+      "createdAt": "2026-02-27T19:47:58.914Z",
+      "upvotedBy": [
+        "student1.demo@vjstartup.com"
+      ],
+      "updatedAt": "2026-02-27T19:56:21.170Z"
+    },
+    {
+      "_id": "aee4a0d0-bcc7-4658-ae5e-d698d6c4f1a2",
+      "problemId": "3",
+      "title": "aaaa",
+      "briefparagraph": "aaaaaaaaa",
+      "description": "aaaaaaaaaaaa",
+      "marketSize": "",
+      "existingSolutions": "",
+      "currentGaps": "",
+      "targetCustomers": "aaaaaaaaaaaa",
+      "image": "https://images.unsplash.com/photo-1522071823914-721ecc8b56f4?auto=format&fit=crop&q=80&w=400",
+      "upvotes": 0,
+      "comments": [],
+      "background": "aaaaaaaaaa",
+      "scalability": "",
+      "addedByName": "Student One",
+      "addedByEmail": "student1.demo@vjstartup.com",
+      "collaborators": [],
+      "tags": [],
+      "createdAt": "2026-02-27T19:50:15.528Z"
+    }
+  ],
+  "ideas": [],
+  "startups": [],
+  "emails": [],
+  "questionnaires": []
+}

@@ -1,0 +1,18 @@
+{
+    "ignore": [
+        "db.json",
+        "uploads/*",
+        "projects.db*",
+        "*.log"
+    ],
+    "watch": [
+        "server.js",
+        "controllers/",
+        "models/",
+        "routes/",
+        "services/",
+        "utils/",
+        "middlewares/",
+        ".env"
+    ]
+}
