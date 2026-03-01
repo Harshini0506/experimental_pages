@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import "../styles/Login.css";
 import '../components/NavigationBar.jsx'; // Import NavigationBar for consistent styling
 // import dotenv from "dotenv";
@@ -11,6 +12,9 @@ const Login = () => {
   const [user, setUser] = useState(null); // Stores the logged-in user's info
   const [isLoading, setIsLoading] = useState(false); // For general loading states (login/logout)
   const [googleClientId, setGoogleClientId] = useState(null); // Fetched Google Client ID
+  const [demoUsers, setDemoUsers] = useState([]);
+  const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true';
+  const navigate = useNavigate();
 
   // Ref for the Google Sign-In button container
   const googleSignInButtonRef = useRef(null);
@@ -122,6 +126,32 @@ const Login = () => {
     }
   };
 
+  // --- Demo Login Handler ---
+  const handleDemoLogin = async (demoUser) => {
+    setIsLoading(true);
+    try {
+      // Direct injection into localStorage and state
+      const userPayload = {
+        name: demoUser.name,
+        email: demoUser.email,
+        picture: demoUser.picture,
+        role: demoUser.role
+      };
+
+      // Set a cookie manually for backend compatibility if needed
+      document.cookie = `user=${encodeURIComponent(JSON.stringify(userPayload))}; path=/`;
+
+      setUser(userPayload);
+      window.dispatchEvent(new Event("user-login"));
+      console.log("Demo login successful:", demoUser.name);
+      navigate("/"); // Redirect to home after selection
+    } catch (error) {
+      console.error("Demo login failed:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   // --- Initialize Google Sign-In Library ---
   const initializeGoogleSignIn = () => {
     if (!googleClientId || !window.google || !window.google.accounts || !googleSignInButtonRef.current) {
@@ -196,10 +226,33 @@ const Login = () => {
   // Effect 1: Initial load and GSI script loading
   useEffect(() => {
     console.log("Login.js: Initial useEffect run.");
+
+    if (isDemoMode) {
+      // Fetch demo users instead of GSI
+      const fetchDemoUsers = async () => {
+        try {
+          const res = await fetch(`${import.meta.env.VITE_WALL_API_URL}/api/demo/users`);
+          const data = await res.json();
+          setDemoUsers(data);
+        } catch (err) {
+          console.error("Failed to fetch demo users:", err);
+        }
+      };
+      fetchDemoUsers();
+      // Check if user already logged in via demo cookie
+      const userCookie = getCookieValue('user');
+      if (userCookie) {
+        try {
+          setUser(JSON.parse(userCookie));
+        } catch (e) { }
+      }
+      return;
+    }
+
     updateUserStateFromCookie(); // Check for existing session on mount
     fetchGoogleClientId(); // Fetch client ID once
 
-    // Dynamically load Google Identity Services script if not already present
+    // ... existing GSI loading logic ...
     if (!window.google || !window.google.accounts) {
       const script = document.createElement('script');
       script.src = "https://accounts.google.com/gsi/client";
@@ -282,7 +335,7 @@ const Login = () => {
                 {/* Submit for Verification Button */}
                 <button
                   className="action-btn submit-btn"
-                  onClick={() => window.location.href = "/submit"} // Example URL for verification
+                  onClick={() => navigate("/submit")}
                 >
                   <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="22" y1="2" x2="11" y2="13" />
@@ -294,19 +347,19 @@ const Login = () => {
                 {/* Responses Button */}
                 <button
                   className="action-btn responses-btn"
-                  onClick={() => window.location.href = "/"} // Example URL for home page
+                  onClick={() => navigate("/responses")}
                 >
                   <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                    <polyline points="9,22 9,12 15,12 15,22" />
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
                   </svg>
-                  Go to Responses Page
+                  View Responses
                 </button>
 
                 {/* Home Page Button */}
                 <button
                   className="action-btn home-btn"
-                  onClick={() => window.location.href = "/"} // Example URL for home page
+                  onClick={() => navigate("/")}
                 >
                   <svg className="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
@@ -347,62 +400,135 @@ const Login = () => {
             </div>
           </div>
         ) : (
-          // Login View with New UI and Google Sign-In
-          <>
-            {/* Logo and Branding */}
-            <div className="login-branding">
-              <div className="logo-container">
-                <div className="logo-icon">
-                  <svg className="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          // Premium CampusWall Role Selection View
+          <div className="role-selection-page">
+            <div className="role-main-content">
+              {/* Premium Branding Section */}
+              <div className="role-header-section">
+                <div className="brand-icon-wrapper">
+                  <svg className="brand-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
                 </div>
-              </div>
-              <h1 className="app-title">VNR WALL</h1>
-              <p className="app-subtitle">The Verify Zone for Genuine Opportunities</p>
-            </div>
-
-            {/* Login Card */}
-            <div className="login-card">
-              <div className="login-header">
-                <h2 className="login-title">Welcome Back!</h2>
-                <p className="login-subtitle">Login to continue verifying opportunities</p>
+                <h1 className="role-grid-title">CampusWall</h1>
+                <p className="role-subtitle-text">Protect. Verify. Stay Safe. The official verification portal for your academic community.</p>
+                <div className="title-underline-premium"></div>
               </div>
 
-              <div className="login-content">
-                <div className="login-form">
-                  {/* The Google Sign-In button will be rendered into this div by the GSI library */}
-                  {/* This div is crucial for the GSI button to be rendered, and its centering is handled by CSS */}
-                  <div
-                    ref={googleSignInButtonRef}
-                    id="g_id_signin"
-                    className="google-login-btn"
-                  ></div>
-                </div>
-
-                {/* Motivational Message */}
-                <div className="security-message">
-                  <div className="security-header">
-                    <svg className="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M9 12l2 2 4-4" />
-                      <circle cx="12" cy="12" r="10" />
+              {/* Glassmorphic Info Section */}
+              <div className="project-info-container">
+                <div className="info-block glass-card">
+                  <h2 className="info-block-title">
+                    <svg className="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
                     </svg>
-                    <span className="security-text">Secure & Verified</span>
-                  </div>
-                  <p className="security-quote">
-                    "Let's keep your future secure with verified opportunities"
+                    Our Mission
+                  </h2>
+                  <p className="info-block-text">
+                    CampusWall is a dedicated intelligence layer for student communities. We scout, analyze, and verify academic and career opportunities to insulate you from misinformation and ensure only genuine paths reach your dashboard.
                   </p>
                 </div>
+                <div className="info-block glass-card">
+                  <h2 className="info-block-title">
+                    <svg className="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 6v6l4 2" />
+                    </svg>
+                    How It Works
+                  </h2>
+                  <div className="work-steps">
+                    <div className="step">
+                      <span className="step-num">01</span>
+                      <span className="step-text">Submit doubtful info or career opportunities for review.</span>
+                    </div>
+                    <div className="step">
+                      <span className="step-num">02</span>
+                      <span className="step-text">Multilayered verification via community trust and AI analysis.</span>
+                    </div>
+                    <div className="step">
+                      <span className="step-num">03</span>
+                      <span className="step-text">Get instant clarity on what's real and what's fraudulent.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Select Persona Section */}
+              <div className="role-selection-section">
+                <h2 className="role-section-title">Select Persona</h2>
+                <div className="role-grid">
+                  {isDemoMode ? (
+                    demoUsers.map((demoUser) => (
+                      <div
+                        key={demoUser.id}
+                        className="role-selection-card glass-persona"
+                        onClick={() => handleDemoLogin(demoUser)}
+                      >
+                        <div className="role-icon-wrapper">
+
+                          {/* ADMIN */}
+                          {demoUser.role === "admin" && (
+                            <div className="icon-badge-container">
+                              <svg className="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                                <circle cx="12" cy="7" r="4" />
+                                <path d="M5 21v-1a7 7 0 0 1 14 0v1" />
+                              </svg>
+
+                              <div className="admin-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                  <path d="M9 12l2 2 4-4" />
+                                </svg>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* FACULTY */}
+                          {demoUser.role === "faculty" && (
+                            <svg className="role-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                              <circle cx="12" cy="7" r="4" />
+                              <path d="M5 21v-1a7 7 0 0 1 14 0v1" />
+                              <path d="M8 4c1-1 2-2 4-2s3 1 4 2" />
+                            </svg>
+                          )}
+
+                          {/* STUDENT */}
+                          {demoUser.role === "student" && (
+                            <svg className="role-icon student-hair-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                              {/* Hair outline */}
+                              <path d="M7 8c0-3 2-5 5-5s5 2 5 5c0 1-.5 2-1 2.5" />
+                              <circle cx="12" cy="9" r="3" />
+                              <path d="M5 21v-1a7 7 0 0 1 14 0v1" />
+                            </svg>
+                          )}
+
+                        </div>
+                        <div className="role-info-premium">
+                          <h3 className="role-name-display">
+                            {demoUser.role === 'admin' ? 'Admin' : demoUser.role === 'faculty' ? 'Faculty' : 'Student'}
+                            <span className="name-separator"> —</span>
+                          </h3>
+                          <p className="role-action-text">
+                            {demoUser.role === 'admin' ? 'Review & Investigate' :
+                              demoUser.role === 'faculty' ? 'Guidance & Support' :
+                                'Report & Verify'}
+                          </p>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <div className="google-auth-centering">
+                      <div ref={googleSignInButtonRef}></div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="role-page-footer">
+                <p>© 2024 CampusWall. Securing the student journey.</p>
               </div>
             </div>
-
-            {/* Footer */}
-            <div className="login-footer">
-              <p className="footer-text">
-                © 2024 VNR WALL. Securing your academic journey.
-              </p>
-            </div>
-          </>
+          </div>
         )}
       </div>
     </div>

@@ -62,7 +62,18 @@
       "targetCustomers": "a",
       "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=400",
       "upvotes": 1,
-      "comments": [],
+      "comments": [
+        {
+          "commentId": "1772290577769",
+          "text": "yup",
+          "name": "Student One",
+          "email": "student1.demo@vjstartup.com",
+          "createdAt": "2026-02-28T14:56:17.769Z",
+          "likes": 0,
+          "likedBy": [],
+          "replies": []
+        }
+      ],
       "background": "aaaa",
       "scalability": "aa",
       "addedByName": "Student One",
@@ -78,7 +89,7 @@
       "upvotedBy": [
         "student1.demo@vjstartup.com"
       ],
-      "updatedAt": "2026-02-27T19:56:21.170Z"
+      "updatedAt": "2026-02-28T14:56:17.774Z"
     },
     {
       "_id": "aee4a0d0-bcc7-4658-ae5e-d698d6c4f1a2",
@@ -100,10 +111,129 @@
       "collaborators": [],
       "tags": [],
       "createdAt": "2026-02-27T19:50:15.528Z"
+    },
+    {
+      "_id": "83939c62-29e0-45cc-abab-c33929a14f03",
+      "problemId": "4",
+      "title": "aaaaaa",
+      "briefparagraph": "aaaaaaaaaaaaaaaaaaa",
+      "description": "aaaaaaaaaaaaaaaaaaa",
+      "marketSize": "",
+      "existingSolutions": "",
+      "currentGaps": "",
+      "targetCustomers": "aaaaaaaaaaaaaaaaaa",
+      "image": null,
+      "upvotes": 0,
+      "upvotedBy": [],
+      "comments": [],
+      "background": "aaaaaaaaaaaaaaaaa",
+      "scalability": "",
+      "addedByName": "Student 1",
+      "addedByEmail": "student1.demo@vjstartup.com",
+      "collaborators": [],
+      "tags": [],
+      "createdAt": "2026-02-28T18:03:13.656Z"
+    },
+    {
+      "_id": "9d10c93a-8236-4bce-95ab-3a015c6cce20",
+      "problemId": "5",
+      "title": "plant where are ",
+      "briefparagraph": "aaaaa",
+      "description": "aa",
+      "marketSize": "",
+      "existingSolutions": "",
+      "currentGaps": "",
+      "targetCustomers": "aa",
+      "image": "https://res.cloudinary.com/duqzcae9c/image/upload/v1772301907/problems/x3zgluwi2wc7ed4x8uho.jpg",
+      "upvotes": 0,
+      "upvotedBy": [],
+      "comments": [],
+      "background": "",
+      "scalability": "",
+      "addedByName": "Student Two",
+      "addedByEmail": "student2.demo@vjstartup.com",
+      "collaborators": [],
+      "tags": [],
+      "createdAt": "2026-02-28T18:05:11.427Z"
+    },
+    {
+      "_id": "3f3ca436-6eaf-40f2-9a06-f7012cbc53fb",
+      "problemId": "6",
+      "title": "Difficulty Managing Time and Academic Workload Among College Students",
+      "briefparagraph": "College students often struggle to manage assignments, exams, part-time jobs, and personal responsibilities simultaneously. Poor time management leads to stress, burnout, and reduced academic performance. Solving this problem can improve student well-being, productivity, and academic success.",
+      "description": "College students frequently experience difficulty organizing their academic tasks, deadlines, and personal commitments. The intensity of the problem increases during exam seasons or project submission periods, where multiple deadlines overlap.\r\n\r\nMany students try using planners, basic to-do lists, or calendar apps, but they often abandon them due to lack of personalization, reminders, or integration with academic systems. Traditional tools fail to address procrastination, mental overload, and unclear task prioritization.\r\n\r\nThis issue remains significant because students urgently need structured support systems that help them prioritize effectively, track progress, and reduce stress. Without intervention, the consequences include lower grades, anxiety, missed deadlines, and decreased motivation.",
+      "marketSize": "",
+      "existingSolutions": "",
+      "currentGaps": "",
+      "targetCustomers": "College and university students\r\n\r\nStudents preparing for competitive exams\r\n\r\nWorking students balancing jobs and academics\r\n\r\nFirst-year students adjusting to independent schedules",
+      "image": "https://res.cloudinary.com/duqzcae9c/image/upload/v1772302327/problems/bzxge3had40hnbfv43uo.jpg",
+      "upvotes": 0,
+      "upvotedBy": [],
+      "comments": [
+        {
+          "commentId": "1772302347391",
+          "text": "good one",
+          "name": "Student Two",
+          "email": "student2.demo@vjstartup.com",
+          "createdAt": "2026-02-28T18:12:27.391Z",
+          "likes": 0,
+          "likedBy": [],
+          "replies": []
+        }
+      ],
+      "background": "Studies show that over 60% of college students report experiencing overwhelming academic stress.\r\n\r\nResearch indicates poor time management is directly linked to lower GPA and higher dropout rates.\r\n\r\nSurveys reveal that many students rely on fragmented tools (notes app, WhatsApp reminders, paper planners), which leads to disorganization.\r\n\r\n(You can add verified statistics or institutional research reports for stronger validation.)",
+      "scalability": "Affects millions of college students globally.\r\n\r\nIncreasing due to hybrid/online learning models.\r\n\r\nHigh impact on academic performance, mental health, and long-term career outcomes.\r\n\r\nRecurring problem every semester, making it a continuous and scalable issue.",
+      "addedByName": "Student Two",
+      "addedByEmail": "student2.demo@vjstartup.com",
+      "collaborators": [],
+      "tags": [],
+      "createdAt": "2026-02-28T18:12:10.756Z",
+      "updatedAt": "2026-02-28T18:12:27.397Z"
     }
   ],
-  "ideas": [],
+  "ideas": [
+    {
+      "_id": "ea72bb0c-1392-46af-9662-127538f426ea",
+      "ideaId": "628158b5-21fb-4f79-81c2-61ae33501688",
+      "title": "SmartStudy AI – Personalized Academic Productivity Assistant",
+      "description": "SmartStudy AI is an AI-powered academic productivity assistant designed specifically for college students. It helps students manage assignments, exams, projects, and study schedules intelligently.\r\n\r\nThe platform analyzes deadlines, subject difficulty, and personal study habits to automatically generate optimized study plans. It provides smart reminders, AI-based priority ranking, focus mode sessions, and progress tracking dashboards.\r\n\r\nUnlike traditional to-do list apps, SmartStudy AI adapts dynamically when deadlines change and suggests time blocks based on productivity patterns. The system also integrates with Google Calendar, LMS platforms, and exam schedules to reduce manual entry.\r\n\r\nOur goal is to reduce student stress, prevent procrastination, and improve academic performance through personalized AI support.",
+      "titleImage": "",
+      "relatedProblemId": "6",
+      "stage": 1,
+      "mentor": "",
+      "contact": "9985689587",
+      "targetCustomers": "College and university students (18–25 years)\r\n\r\nStudents preparing for competitive exams\r\n\r\nWorking students managing jobs and academics\r\n\r\nEducational institutions seeking student productivity tools\r\n\r\nPrimary Market: Tier 1 & Tier 2 Indian universities (expandable globally)",
+      "team": [
+        {
+          "name": "aa",
+          "email": "aa@gmail.com",
+          "role": "it"
+        }
+      ],
+      "links": [],
+      "attachments": [],
+      "upvotes": 0,
+      "upvotedBy": [],
+      "comments": [],
+      "addedByName": "Student Two",
+      "addedByEmail": "student2.demo@vjstartup.com",
+      "tags": [],
+      "createdAt": "2026-02-28T18:15:05.374Z"
+    }
+  ],
   "startups": [],
-  "emails": [],
+  "emails": [
+    {
+      "_id": "d95ab228-6133-4d2f-95e7-4e21a9c4733b",
+      "to": "student2.demo@vjstartup.com",
+      "subject": "Idea Submitted: SmartStudy AI – Personalized Academic Productivity Assistant",
+      "body": "Hello Student Two,\n\nYour idea \"SmartStudy AI – Personalized Academic Productivity Assistant\" has been successfully submitted to VJ Startups. The mentoring team will reach out to you soon.\n\nBest regards,\nVJ Hub Team",
+      "type": "idea_submission",
+      "metadata": {
+        "ideaId": "628158b5-21fb-4f79-81c2-61ae33501688"
+      },
+      "sentAt": "2026-02-28T18:15:05.462Z"
+    }
+  ],
   "questionnaires": []
 }

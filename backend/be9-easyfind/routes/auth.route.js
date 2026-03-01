@@ -4,6 +4,7 @@ const fetch = require("node-fetch");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const Admin = require("../models/Admin");
+const jsonDb = require("../utils/jsonDb");
 
 const AUTH_SERVER_URL = process.env.AUTH_SERVER_URL || "http://localhost:3115";
 
@@ -36,7 +37,13 @@ if (process.env.DEMO_MODE === 'true') {
       let user;
       // Find appropriate demo user
       if (role === 'admin') {
-        const adminUser = await Admin.findOne({ email: 'admin.demo@vnrvjiet.in' });
+        let adminUser;
+        if (process.env.DEMO_MODE === 'true') {
+          adminUser = jsonDb.findOne('admins', { email: 'admin.demo@vnrvjiet.in' });
+        } else {
+          adminUser = await Admin.findOne({ email: 'admin.demo@vnrvjiet.in' });
+        }
+
         if (adminUser) {
           user = {
             email: adminUser.email,
@@ -46,7 +53,13 @@ if (process.env.DEMO_MODE === 'true') {
           };
         }
       } else if (role === 'student') {
-        const studentUser = await User.findOne({ email: 'student.demo@vnrvjiet.in' });
+        let studentUser;
+        if (process.env.DEMO_MODE === 'true') {
+          studentUser = jsonDb.findOne('users', { email: 'student.demo@vnrvjiet.in' });
+        } else {
+          studentUser = await User.findOne({ email: 'student.demo@vnrvjiet.in' });
+        }
+
         if (studentUser) {
           user = {
             email: studentUser.email,
@@ -56,7 +69,13 @@ if (process.env.DEMO_MODE === 'true') {
           };
         }
       } else if (role === 'security') {
-        const secUser = await User.findOne({ email: 'security.demo@vnrvjiet.in' });
+        let secUser;
+        if (process.env.DEMO_MODE === 'true') {
+          secUser = jsonDb.findOne('users', { email: 'security.demo@vnrvjiet.in' });
+        } else {
+          secUser = await User.findOne({ email: 'security.demo@vnrvjiet.in' });
+        }
+
         if (secUser) {
           user = {
             email: secUser.email,

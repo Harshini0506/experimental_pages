@@ -22,16 +22,16 @@ const Login = () => {
           // Fallback demo users with nice background images
           setDemoUsers([
             {
-              name: 'Student One',
+              name: 'Student 1',
               email: 'student1.demo@vjstartup.com',
               role: 'student1',
-              picture: 'https://images.unsplash.com/photo-1523240715639-93f8687f807b?auto=format&fit=crop&q=80&w=400&h=400'
+              picture: 'https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&q=80&w=400&h=400'
             },
             {
-              name: 'Student Two',
+              name: 'Student 2',
               email: 'student2.demo@vjstartup.com',
-              role: 'student 2',
-              picture: 'https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&q=80&w=400&h=400'
+              role: 'student2',
+              picture: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=400&h=400'
             }
           ]);
         }
@@ -69,7 +69,7 @@ const Login = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-white">
-      <div className="w-full max-w-4xl p-8 text-center">
+      <div className="w-full max-w-2xl p-8 text-center">
         {/* Logo / Title */}
         <div className="mb-12">
           <h1 className="text-4xl font-extrabold text-gray-900 mb-2 relative inline-block">
@@ -115,17 +115,7 @@ const Login = () => {
           </div>
         )}
 
-        {/* Footer text */}
-        <p className="mt-16 text-sm text-gray-400">
-          By continuing, you agree to our{" "}
-          <a href="/terms" className="text-indigo-500 hover:underline transition-colors">
-            Terms
-          </a>{" "}
-          &{" "}
-          <a href="/privacy" className="text-indigo-500 hover:underline transition-colors">
-            Privacy Policy
-          </a>
-        </p>
+        {/* Footer removed as per request */}
       </div>
     </div>
   );

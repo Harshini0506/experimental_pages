@@ -4,6 +4,14 @@ import axios from 'axios';
 import '../styles/ViewResponsesPage.css';
 import StudentMessageCard from '../components/StudentMessageCards';
 
+// Utility to get cookies
+const getCookie = (name) => {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(';').shift();
+  return null;
+};
+
 // Bottom Navigation Component
 const BottomNavigation = ({ categories, activeCategory, setActiveCategory, counts }) => {
   return (
@@ -32,26 +40,27 @@ const BottomNavigation = ({ categories, activeCategory, setActiveCategory, count
 };
 
 // Category Page Component
-const CategoryPage = ({ 
-  category, 
-  messages, 
-  searchTerm, 
-  setSearchTerm, 
-  categories, 
-  activeCategory, 
-  setActiveCategory, 
-  counts, 
+const CategoryPage = ({
+  category,
+  messages,
+  searchTerm,
+  setSearchTerm,
+  categories,
+  activeCategory,
+  setActiveCategory,
+  counts,
   onBackToHome,
-  onStatusUpdate 
+  onStatusUpdate,
+  isAdmin
 }) => {
   const [filteredMessages, setFilteredMessages] = useState([]);
 
   useEffect(() => {
     let filtered = messages;
-    
+
     if (searchTerm.trim()) {
       const searchLower = searchTerm.trim().toLowerCase();
-      filtered = filtered.filter(msg => 
+      filtered = filtered.filter(msg =>
         msg.messageContent.toLowerCase().includes(searchLower) ||
         msg.sender.toLowerCase().includes(searchLower) ||
         msg.platform.toLowerCase().includes(searchLower) ||
@@ -71,7 +80,7 @@ const CategoryPage = ({
           <div className="category-page-title">
             <button
               onClick={onBackToHome}
-              className="back-button" 
+              className="back-button"
             >
               <ArrowLeft size={20} />
             </button>
@@ -84,30 +93,30 @@ const CategoryPage = ({
                 <p>{category.description}</p>
               </div>
             </div>
-            
+
           </div>
 
           {/* Search Bar */}
           <div className="category-search-wrapper">
             <div>
               <Search className="category-search-icon" />
-            <input
-              type="text"
-              placeholder={`Search in ${category.title.toLowerCase()}...`}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="category-search"
-            />
-            {searchTerm && (
-              <button 
-                onClick={() => setSearchTerm('')}
-                className="category-search-clear"
-              >
-                ×
-              </button>
-            )}
+              <input
+                type="text"
+                placeholder={`Search in ${category.title.toLowerCase()}...`}
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="category-search"
+              />
+              {searchTerm && (
+                <button
+                  onClick={() => setSearchTerm('')}
+                  className="category-search-clear"
+                >
+                  ×
+                </button>
+              )}
             </div>
-            
+
             <div className="category-page-stats">
               <div className="category-page-count">{category.count}</div>
               <div className="category-page-label">Messages</div>
@@ -123,44 +132,45 @@ const CategoryPage = ({
             <div className="no-results-emoji">📭</div>
             <h3 className="no-results-title">No messages found</h3>
             <p className="no-results-description">
-              {searchTerm 
-                ? `No messages match your search "${searchTerm}"` 
+              {searchTerm
+                ? `No messages match your search "${searchTerm}"`
                 : `No messages in this category yet`}
             </p>
           </div>
         ) : (
           <div className="row category-messages-grid">
-            {filteredMessages.map(message => (
-              <div className="col-md-6 col-lg-4  col-sm-12">
+            {filteredMessages.map((message, idx) => (
+              <div key={message.id || idx} className="col-md-6 col-lg-4  col-sm-12">
                 <div key={message.id} className="message-wrapper">
-                <StudentMessageCard data={message} onStatusUpdate={onStatusUpdate} />
-                {message.submittedByUser && (
-                  <div className="submission-badge">
-                    <User size={12} />
-                    <span>Your Submission</span>
-                  </div>
-                )}
+                  <StudentMessageCard data={message} onStatusUpdate={onStatusUpdate} isAdmin={isAdmin} />
+                  {message.submittedByUser && (
+                    <div className="submission-badge">
+                      <User size={12} />
+                      <span>Your Submission</span>
+                    </div>
+                  )}
+                </div>
+
               </div>
-              
-              </div>
-              
-              
+
+
             ))}
-            
+
           </div>
         )}
       </div>
 
       {/* Bottom Navigation */}
-      <BottomNavigation 
-        categories={categories} 
-        activeCategory={activeCategory} 
+      <BottomNavigation
+        categories={categories}
+        activeCategory={activeCategory}
         setActiveCategory={setActiveCategory}
         counts={counts}
       />
     </div>
   );
 };
+
 
 const ViewResponses = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -176,12 +186,25 @@ const ViewResponses = () => {
     const fetchMessages = async () => {
       try {
         setLoading(true);
+        // Get current user email for "My Submissions"
+        const userCookie = getCookie('user');
+        let currentUserEmail = '';
+        let isAdmin = false;
+
+        if (userCookie) {
+          try {
+            const userObj = JSON.parse(decodeURIComponent(userCookie));
+            currentUserEmail = userObj.email;
+            isAdmin = userObj.role === 'admin';
+          } catch (e) { }
+        }
+
         const res = await axios.get(import.meta.env.VITE_WALL_API_URL + '/api/datas');
         const serverMessages = res.data.map((item, index) => ({
           id: item.id || index + 1,
           category: item.category || 'Not specified',
           receivedDate: item.dateReceived || 'N/A',
-          status: item.status === 'null' ? 'inreview' : item.status ? 'fake' : 'genuine',
+          status: item.status === 'null' ? 'inreview' : item.status === 'fake' ? 'fake' : 'genuine',
           branch: item.branch || 'N/A',
           year: item.year || 'N/A',
           platform: item.platform || 'Unknown',
@@ -192,7 +215,7 @@ const ViewResponses = () => {
           credibilityRating: parseInt(item.genuineRating) || 0,
           messageContent: item.message || '',
           tags: item.flags ? JSON.parse(item.flags) : [],
-          submittedByUser: false
+          submittedByUser: item.mail === currentUserEmail
         }));
         setMessages(serverMessages);
         setFilteredMessages(serverMessages);
@@ -209,7 +232,7 @@ const ViewResponses = () => {
   const updateMessageStatus = async (messageId, newStatus) => {
     try {
       await axios.put(`${import.meta.env.VITE_WALL_API_URL}/api/update-status/${messageId}`, {
-        status: newStatus.toLowerCase() === 'fake'
+        status: newStatus.toLowerCase()
       });
       const updatedMessages = messages.map(msg =>
         msg.id === messageId ? { ...msg, status: newStatus.toLowerCase() } : msg
@@ -223,7 +246,7 @@ const ViewResponses = () => {
   // Filter messages based on home search term
   useEffect(() => {
     if (currentPage === 'home' && searchTerm.trim()) {
-      const filtered = messages.filter(msg => 
+      const filtered = messages.filter(msg =>
         msg.messageContent.toLowerCase().includes(searchTerm.toLowerCase()) ||
         msg.sender.toLowerCase().includes(searchTerm.toLowerCase()) ||
         msg.platform.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -277,7 +300,7 @@ const ViewResponses = () => {
       shortTitle: 'Fake',
       count: counts.fake,
       icon: <Shield className="category-icon" />,
-      color: 'red', 
+      color: 'red',
       description: 'Messages marked as suspicious'
     },
     {
@@ -304,16 +327,16 @@ const ViewResponses = () => {
       shortTitle: 'Your Messages',
       count: counts.submitted,
       icon: <User className="category-icon" />,
-      color: 'purple',  
+      color: 'purple',
       description: 'Messages submitted by you'
     }
   ];
 
   // Handle category click to navigate to category page
   const handleCategoryClick = (categoryId) => {
-  setCurrentPage(categoryId);
-  setActiveCategory(categoryId);
-  setSearchTerm('');
+    setCurrentPage(categoryId);
+    setActiveCategory(categoryId);
+    setSearchTerm('');
   };
 
 
@@ -326,16 +349,16 @@ const ViewResponses = () => {
 
   // Get filtered messages for current category
   const getFilteredMessages = () => {
-  if (currentPage === 'home' || activeCategory === 'all') return messages;
+    if (currentPage === 'home' || activeCategory === 'all') return messages;
 
-  if (activeCategory === 'submitted') {
-    return messages.filter(msg => msg.submittedByUser);
-  } else {
-    return messages.filter(
-      msg => msg.status.toLowerCase() === activeCategory.toLowerCase()
-    );
-  }
-};
+    if (activeCategory === 'submitted') {
+      return messages.filter(msg => msg.submittedByUser);
+    } else {
+      return messages.filter(
+        msg => msg.status.toLowerCase() === activeCategory.toLowerCase()
+      );
+    }
+  };
 
 
   // Render home page
@@ -433,7 +456,11 @@ const ViewResponses = () => {
               <div className="search-results-grid">
                 {homeSearchResults.map(message => (
                   <div key={message.id} className="message-wrapper animate-fade-in search-highlight">
-                    <StudentMessageCard data={message} onStatusUpdate={updateMessageStatus} />
+                    <StudentMessageCard
+                      data={message}
+                      onStatusUpdate={updateMessageStatus}
+                      isAdmin={JSON.parse(decodeURIComponent(getCookie('user') || '{}')).role === 'admin'}
+                    />
                     {message.submittedByUser && (
                       <div className="submission-badge">
                         <User size={12} />
@@ -466,6 +493,7 @@ const ViewResponses = () => {
       counts={counts}
       onBackToHome={() => setCurrentPage('home')}
       onStatusUpdate={updateMessageStatus}
+      isAdmin={JSON.parse(decodeURIComponent(getCookie('user') || '{}')).role === 'admin'}
     />
   );
 };

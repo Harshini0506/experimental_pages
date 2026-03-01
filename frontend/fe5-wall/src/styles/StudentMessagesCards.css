@@ -49,7 +49,7 @@
   border-radius: 16px;
   box-shadow: var(--student-card-shadow);
   border: 1px solid var(--student-card-border);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.3s ease-out;
   position: relative;
   overflow: hidden;
   backdrop-filter: blur(10px);
@@ -234,6 +234,85 @@
 
 [data-theme="dark"] .status-default {
   background: linear-gradient(135deg, #9ca3af, #6b7280);
+}
+
+/* Admin Actions Bar - Boxed Style */
+/* ========================= */
+/* Glossy Border Admin Buttons */
+/* ========================= */
+
+.admin-actions-bar {
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+/* Base Button */
+.admin-btn {
+  flex: 1;
+  padding: 8px 13px;
+  border-radius: 46px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid transparent;
+  position: relative;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+/* ========================= */
+/* Genuine Button */
+/* ========================= */
+
+.verify-genuine {
+  color: #16a34a;
+  border-color: #22c55e;
+}
+
+.verify-genuine:hover {
+  transform: translateY(-2px);
+}
+
+/* ========================= */
+/* Fake Button */
+/* ========================= */
+
+.mark-fake {
+  color: #dc2626;
+  border-color: #ef4444;
+}
+
+.mark-fake:hover {
+  transform: translateY(-2px);
+}
+
+/* ========================= */
+/* Click Effect */
+/* ========================= */
+
+.admin-btn:active {
+  transform: scale(0.97);
+}
+
+/* ========================= */
+/* Subtle Gloss Shine */
+/* ========================= */
+
+
+/* ========================= */
+/* Dark Mode */
+/* ========================= */
+
+[data-theme="dark"] .verify-genuine {
+  color: #4ade80;
+  border-color: #4ade80;
+}
+
+[data-theme="dark"] .mark-fake {
+  color: #f87171;
+  border-color: #f87171;
 }
 
 /* Section Styles */
@@ -691,6 +770,7 @@
 .line-clamp-3 {
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -710,6 +790,7 @@
   0% {
     background-position: 200% 0;
   }
+
   100% {
     background-position: -200% 0;
   }
@@ -721,6 +802,7 @@
     opacity: 0;
     transform: translateY(20px) scale(0.95);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -752,11 +834,11 @@
     box-shadow: none;
     border: 1px solid #000;
   }
-  
+
   .expand-button {
     display: none;
   }
-  
+
   .message-content.collapsed {
     -webkit-line-clamp: unset;
     line-clamp: unset;
@@ -769,49 +851,49 @@
   .cards-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .student-card {
     max-width: 100%;
     padding: 16px;
     margin-bottom: 16px;
   }
-  
+
   .dual-section {
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  
+
   .card-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
   }
-  
+
   .header-right {
     width: 100%;
     justify-content: space-between;
   }
-  
+
   .academic-details {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
   }
-  
+
   .category-badge,
   .status-badge {
     padding: 4px 10px;
     font-size: 11px;
   }
-  
+
   .section-title {
     font-size: 13px;
   }
-  
+
   .tags-container {
     gap: 6px;
   }
-  
+
   .tag {
     padding: 4px 8px;
     font-size: 10px;
@@ -823,44 +905,44 @@
     padding: 12px;
     border-radius: 12px;
   }
-  
+
   .category-badge,
   .status-badge {
     padding: 3px 8px;
     font-size: 10px;
   }
-  
+
   .academic-info,
   .source-section,
   .feedback-section,
   .message-section {
     padding: 12px;
   }
-  
+
   .section-title {
     font-size: 12px;
     padding: 3px 6px;
   }
-  
+
   .message-content {
     padding: 10px;
     font-size: 13px;
   }
-  
+
   .detail-row {
     gap: 2px;
   }
-  
+
   .platform-badge,
   .year-badge {
     padding: 2px 6px;
     font-size: 10px;
   }
-  
+
   .stars-container {
     gap: 1px;
   }
-  
+
   .rating-text {
     font-size: 11px;
   }

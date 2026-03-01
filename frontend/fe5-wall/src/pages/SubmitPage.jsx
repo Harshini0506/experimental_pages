@@ -28,11 +28,11 @@ const SubmitPage = () => {
     genuineRating: '',
     message: ''
   });
-  
+
   // Handle input changes
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    
+
     if (type === 'checkbox') {
       // Handle checkbox (multi-select)
       if (checked) {
@@ -71,10 +71,10 @@ const SubmitPage = () => {
     }
     const dataToSend = { ...formData, mail: email };
     console.log('Form Data:', dataToSend);
-    let res = await axios.post(import.meta.env.VITE_WALL_URL + '/api/user-check-data', dataToSend);
+    let res = await axios.post(import.meta.env.VITE_WALL_API_URL + '/api/user-check-data', dataToSend);
     if (res.data.success === true) {
       alert("Data is saved successfully");
-      window.location.href = `${import.meta.env.VITE_WALL_URL}/responses`;
+      window.location.href = `/responses`;
     }
   };
 
@@ -109,16 +109,16 @@ const SubmitPage = () => {
         {/* Student Details */}
         <div className="form-section">
           <h3>Academic Information</h3>
-          
+
           <div className="input-group">
             <label htmlFor="branch">Branch:</label>
-            <select 
-              id="branch" 
-              name="branch" 
+            <select
+              id="branch"
+              name="branch"
               value={formData.branch}
               onChange={handleChange}
               required
-            >  
+            >
               <option value="" disabled>Select your branch</option>
               <option>CSE</option>
               <option>CS - AIML</option>
@@ -143,10 +143,10 @@ const SubmitPage = () => {
             <div className="radio-group">
               {['1st Year', '2nd Year', '3rd Year', '4th Year', 'Faculty'].map(year => (
                 <label key={year} className="radio-label">
-                  <input 
-                    type="radio" 
-                    name="year" 
-                    value={year} 
+                  <input
+                    type="radio"
+                    name="year"
+                    value={year}
                     checked={formData.year === year}
                     onChange={handleChange}
                     required
@@ -162,7 +162,7 @@ const SubmitPage = () => {
         {/* Message Details */}
         <div className="form-section">
           <h3>Message Information</h3>
-          
+
           <div className="input-group">
             <label htmlFor="dateReceived">When was the message received?</label>
             <input
@@ -217,27 +217,27 @@ const SubmitPage = () => {
 
           <div className="input-group">
             <label htmlFor="sender">Who sent you this message (Company/Individual):</label>
-            <input 
-              type="text" 
-              id="sender" 
-              name="sender" 
-              placeholder="Enter name" 
+            <input
+              type="text"
+              id="sender"
+              name="sender"
+              placeholder="Enter name"
               value={formData.sender}
               onChange={handleChange}
-              required 
+              required
             />
           </div>
 
           <div className="input-group">
             <label htmlFor="contact">Contact information of sender (Phone/Mail/LinkedIn):</label>
-            <input 
-              type="text" 
-              id="contact" 
-              name="contact" 
-              placeholder="Enter contact info" 
+            <input
+              type="text"
+              id="contact"
+              name="contact"
+              placeholder="Enter contact info"
               value={formData.contact}
               onChange={handleChange}
-              required 
+              required
             />
           </div>
 
@@ -279,7 +279,7 @@ const SubmitPage = () => {
 
         <div className="form-section">
           <h3>Message Analysis</h3>
-          
+
           <div className="input-group">
             <label>Did the message have any of the following elements?</label>
             <div className="checkbox-group">
@@ -296,19 +296,19 @@ const SubmitPage = () => {
                 'Other'
               ].map(flag => (
                 <label key={flag} className="checkbox-label">
-                  <input 
-                    type="checkbox" 
-                    name="flags" 
-                    value={flag} 
+                  <input
+                    type="checkbox"
+                    name="flags"
+                    value={flag}
                     checked={formData.flags.includes(flag)}
                     onChange={handleChange}
                   />
                   <span className="checkbox-custom"></span>
                   {flag}
                   {flag === 'Other' && formData.flags.includes('Other') && (
-                    <input 
-                      type="text" 
-                      name="flagOther" 
+                    <input
+                      type="text"
+                      name="flagOther"
                       className="other-input"
                       placeholder="Please specify..."
                       onChange={handleChange}
@@ -318,16 +318,16 @@ const SubmitPage = () => {
               ))}
             </div>
           </div>
-              
+
           <div className="input-group">
             <label>Have you responded to the opportunity?</label>
             <div className="radio-group">
               {['Yes', 'No', 'Considering'].map(responded => (
                 <label key={responded} className="radio-label">
-                  <input 
-                    type="radio" 
-                    name="responded" 
-                    value={responded} 
+                  <input
+                    type="radio"
+                    name="responded"
+                    value={responded}
                     checked={formData.responded === responded}
                     onChange={handleChange}
                     required
@@ -344,10 +344,10 @@ const SubmitPage = () => {
             <div className="radio-group">
               {['Yes', 'No', 'Only name and phone', 'Other'].map(detail => (
                 <label key={detail} className="radio-label">
-                  <input 
-                    type="radio" 
-                    name="personalDetails" 
-                    value={detail} 
+                  <input
+                    type="radio"
+                    name="personalDetails"
+                    value={detail}
                     checked={formData.personalDetails === detail}
                     onChange={handleChange}
                     required
@@ -355,9 +355,9 @@ const SubmitPage = () => {
                   <span className="radio-custom"></span>
                   {detail}
                   {detail === 'Other' && formData.personalDetails === 'Other' && (
-                    <input 
-                      type="text" 
-                      name="personalDetails" 
+                    <input
+                      type="text"
+                      name="personalDetails"
                       className="other-input"
                       placeholder="Please specify..."
                       onChange={handleChange}
@@ -374,10 +374,10 @@ const SubmitPage = () => {
             <div className="rating-group">
               {[1, 2, 3, 4, 5].map(rating => (
                 <label key={rating} className="rating-label">
-                  <input 
-                    type="radio" 
-                    name="genuineRating" 
-                    value={rating.toString()} 
+                  <input
+                    type="radio"
+                    name="genuineRating"
+                    value={rating.toString()}
                     checked={formData.genuineRating === rating.toString()}
                     onChange={handleChange}
                     required
@@ -394,11 +394,11 @@ const SubmitPage = () => {
 
           <div className="input-group">
             <label htmlFor="message">Message in Circulation (Paste it as-is):</label>
-            <textarea 
-              id="message" 
-              name="message" 
-              rows="6" 
-              placeholder="Paste the full message here..." 
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              placeholder="Paste the full message here..."
               value={formData.message}
               onChange={handleChange}
               required

@@ -1,6 +1,7 @@
 const LostItem = require("../models/LostItem");
 const Item = require("../models/FoundItem");
 const EmailNotification = require("../models/EmailNotification");
+const jsonDb = require("./jsonDb");
 const sendEmail = require("./notifications");
 const stringSimilarity = require("string-similarity");
 const { getLostItemMatchEmail, getLostItemMatchText } = require('./emailTemplates');
@@ -15,18 +16,36 @@ async function dispatchEmailJob(type, payload) {
     switch (type) {
       case "matchLostItem":
         // Just store the itemId - recipients computed at processing time
-        const existing = await EmailNotification.findOne({
-          type: 'matchLostItem',
-          relatedItem: payload.itemId,
-          status: { $in: ['pending', 'processing'] },
-        });
-
-        if (!existing) {
-          await EmailNotification.create({
+        let existing;
+        if (process.env.DEMO_MODE === 'true') {
+          existing = jsonDb.findOne('emailNotifications', {
             type: 'matchLostItem',
             relatedItem: payload.itemId,
-            status: 'pending',
+            status: 'pending' // Simplified for demo
           });
+        } else {
+          existing = await EmailNotification.findOne({
+            type: 'matchLostItem',
+            relatedItem: payload.itemId,
+            status: { $in: ['pending', 'processing'] },
+          });
+        }
+
+        if (!existing) {
+          if (process.env.DEMO_MODE === 'true') {
+            await jsonDb.insertOne('emailNotifications', {
+              type: 'matchLostItem',
+              relatedItem: payload.itemId,
+              status: 'pending',
+              attempts: 0
+            });
+          } else {
+            await EmailNotification.create({
+              type: 'matchLostItem',
+              relatedItem: payload.itemId,
+              status: 'pending',
+            });
+          }
           console.log(`📨 Email notification queued for item: ${payload.itemId}`);
         } else {
           console.log(`⏭️  Notification already queued for item: ${payload.itemId}`);
@@ -34,13 +53,24 @@ async function dispatchEmailJob(type, payload) {
         break;
 
       case "customEmail":
-        await EmailNotification.create({
-          type: 'customEmail',
-          recipientEmail: payload.to,
-          subject: payload.subject,
-          body: payload.body,
-          status: 'pending',
-        });
+        if (process.env.DEMO_MODE === 'true') {
+          await jsonDb.insertOne('emailNotifications', {
+            type: 'customEmail',
+            recipientEmail: payload.to,
+            subject: payload.subject,
+            body: payload.body,
+            status: 'pending',
+            attempts: 0
+          });
+        } else {
+          await EmailNotification.create({
+            type: 'customEmail',
+            recipientEmail: payload.to,
+            subject: payload.subject,
+            body: payload.body,
+            status: 'pending',
+          });
+        }
         console.log(`📨 Custom email notification queued`);
         break;
 
@@ -58,19 +88,34 @@ async function dispatchEmailJob(type, payload) {
  */
 async function processPendingNotifications() {
   try {
-    const pendingNotifications = await EmailNotification.find({
-      status: 'pending',
-      attempts: { $lt: 3 },
-    }).limit(50); // Process in batches
+    let pendingNotifications;
+    if (process.env.DEMO_MODE === 'true') {
+      pendingNotifications = jsonDb.find('emailNotifications', { status: 'pending' });
+    } else {
+      pendingNotifications = await EmailNotification.find({
+        status: 'pending',
+        attempts: { $lt: 3 },
+      }).limit(50); // Process in batches
+    }
 
     console.log(`📬 Processing ${pendingNotifications.length} pending notifications...`);
 
     for (const notification of pendingNotifications) {
       // Mark as processing to avoid duplicate processing
-      notification.status = 'processing';
-      notification.lastAttempt = new Date();
-      notification.attempts += 1;
-      await notification.save();
+      const updateData = {
+        status: 'processing',
+        lastAttempt: new Date(),
+        attempts: (notification.attempts || 0) + 1
+      };
+
+      if (process.env.DEMO_MODE === 'true') {
+        jsonDb.updateOne('emailNotifications', { _id: notification._id }, updateData);
+      } else {
+        notification.status = updateData.status;
+        notification.lastAttempt = updateData.lastAttempt;
+        notification.attempts = updateData.attempts;
+        await notification.save();
+      }
 
       try {
         if (notification.type === 'matchLostItem') {
@@ -81,20 +126,34 @@ async function processPendingNotifications() {
             notification.subject,
             notification.body
           );
-          notification.status = 'completed';
-          notification.emailsSent = 1;
-          notification.processedAt = new Date();
-          await notification.save();
+
+          if (process.env.DEMO_MODE === 'true') {
+            jsonDb.updateOne('emailNotifications', { _id: notification._id }, {
+              status: 'completed',
+              emailsSent: 1,
+              processedAt: new Date()
+            });
+          } else {
+            notification.status = 'completed';
+            notification.emailsSent = 1;
+            notification.processedAt = new Date();
+            await notification.save();
+          }
           console.log(`✅ Custom email sent to: ${notification.recipientEmail}`);
         }
       } catch (err) {
-        notification.error = err.message;
-        if (notification.attempts >= 3) {
-          notification.status = 'failed';
+        const errorUpdate = {
+          error: err.message,
+          status: (notification.attempts >= 3) ? 'failed' : 'pending'
+        };
+
+        if (process.env.DEMO_MODE === 'true') {
+          jsonDb.updateOne('emailNotifications', { _id: notification._id }, errorUpdate);
         } else {
-          notification.status = 'pending'; // Retry on next run
+          notification.error = errorUpdate.error;
+          notification.status = errorUpdate.status;
+          await notification.save();
         }
-        await notification.save();
         console.error(`❌ Failed to process notification ${notification._id}:`, err.message);
       }
     }
@@ -110,7 +169,13 @@ async function processPendingNotifications() {
  * @param {Object} notification - EmailNotification document
  */
 async function processMatchNotification(notification) {
-  const item = await Item.findById(notification.relatedItem);
+  let item;
+  if (process.env.DEMO_MODE === 'true') {
+    item = jsonDb.findById('foundItems', notification.relatedItem);
+  } else {
+    item = await Item.findById(notification.relatedItem);
+  }
+
   if (!item) {
     throw new Error('Item not found');
   }
@@ -119,7 +184,12 @@ async function processMatchNotification(notification) {
     throw new Error('Item has no description');
   }
 
-  const lostItems = await LostItem.find({});
+  let lostItems;
+  if (process.env.DEMO_MODE === 'true') {
+    lostItems = jsonDb.find('lostItems');
+  } else {
+    lostItems = await LostItem.find({});
+  }
   let emailsSent = 0;
 
   for (const lostItem of lostItems) {
@@ -142,7 +212,7 @@ async function processMatchNotification(notification) {
     if (similarity > 0.1) {
       // Generate HTML email from template
       const { subject, html } = getLostItemMatchEmail(lostItem, item);
-      
+
       await sendEmail(
         lostItem.email,
         subject,
@@ -155,15 +225,23 @@ async function processMatchNotification(notification) {
   }
 
   // Mark as completed
-  notification.status = 'completed';
-  notification.emailsSent = emailsSent;
-  notification.processedAt = new Date();
-  await notification.save();
+  if (process.env.DEMO_MODE === 'true') {
+    jsonDb.updateOne('emailNotifications', { _id: notification._id }, {
+      status: 'completed',
+      emailsSent: emailsSent,
+      processedAt: new Date()
+    });
+  } else {
+    notification.status = 'completed';
+    notification.emailsSent = emailsSent;
+    notification.processedAt = new Date();
+    await notification.save();
+  }
 
   console.log(`✅ Processed item ${item._id}: ${emailsSent} emails sent`);
 }
 
-module.exports = { 
-  dispatchEmailJob, 
-  processPendingNotifications 
+module.exports = {
+  dispatchEmailJob,
+  processPendingNotifications
 };

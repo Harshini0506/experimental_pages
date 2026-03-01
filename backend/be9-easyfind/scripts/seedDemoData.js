@@ -9,6 +9,17 @@ const DEMO_URI = process.env.MONGODB_DEMO_URI || 'mongodb://127.0.0.1:27017/easy
 
 const seedData = async (shouldExit = true) => {
     try {
+        const isDemo = process.env.DEMO_MODE === 'true';
+
+        if (isDemo) {
+            console.log("🚀 Resetting JSON Database...");
+            const jsonDb = require('../utils/jsonDb');
+            jsonDb.reset();
+            console.log("✅ JSON Database Reset Successfully!");
+            if (shouldExit) process.exit(0);
+            return;
+        }
+
         // Only connect if not already connected
         if (mongoose.connection.readyState === 0) {
             console.log(`🌱 Connecting to Demo DB: ${DEMO_URI}`);

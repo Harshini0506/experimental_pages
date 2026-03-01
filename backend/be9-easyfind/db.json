@@ -1,0 +1,66 @@
+{
+  "users": [
+    {
+      "_id": "user-demo-student",
+      "name": "Demo Student",
+      "email": "student.demo@vnrvjiet.in",
+      "role": "user",
+      "hasPassword": false
+    },
+    {
+      "_id": "user-demo-security",
+      "name": "Demo Security",
+      "email": "security.demo@vnrvjiet.in",
+      "role": "security-office",
+      "hasPassword": false
+    }
+  ],
+  "admins": [
+    {
+      "_id": "admin-demo-id",
+      "username": "admin.demo",
+      "email": "admin.demo@vnrvjiet.in",
+      "password": "demo_password_hash_placeholder"
+    }
+  ],
+  "foundItems": [
+    {
+      "_id": "fi-1001",
+      "code": "FI-1001",
+      "itemName": "Blue Dell Laptop",
+      "category": "Electronics",
+      "description": "Dell Inspiron 15, Blue color, found near library entrance.",
+      "foundLocation": "Library",
+      "reporterRollNo": "Admin",
+      "status": "pending",
+      "image": {
+        "url": "https://placehold.co/600x400/0000FF/FFFFFF?text=Blue+Laptop"
+      }
+    },
+    {
+      "_id": "fi-1002",
+      "code": "FI-1002",
+      "itemName": "Black Water Bottle",
+      "category": "Others",
+      "description": "Metal water bottle, black matte finish.",
+      "foundLocation": "Canteen",
+      "reporterRollNo": "22071A1234",
+      "status": "verified",
+      "image": {
+        "url": "https://placehold.co/600x400/000000/FFFFFF?text=Water+Bottle"
+      }
+    }
+  ],
+  "lostItems": [
+    {
+      "_id": "li-1001",
+      "itemName": "Airpods Pro",
+      "category": "Electronics",
+      "location": "Sports Complex",
+      "description": "White Case with 'S' written on it.",
+      "email": "student.demo@vnrvjiet.in",
+      "dateLost": "2026-02-28T05:47:08.047Z"
+    }
+  ],
+  "emailNotifications": []
+}

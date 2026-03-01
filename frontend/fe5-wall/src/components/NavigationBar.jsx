@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import './Navi.css';
 import logo from '../assets/logo2.jpeg';
 import '../styles/Navbar.css';
@@ -12,17 +12,37 @@ function NavigationBar() {
   const [menuVisible, setMenuVisible] = useState(false);
   const navRef = useRef(null);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  // Utility to get cookies
+  const getCookie = (name) => {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+  };
 
   // Fetch user state from /check-auth endpoint
   const fetchUserState = async () => {
+    // In Demo Mode, check cookie first
+    if (import.meta.env.VITE_DEMO_MODE === 'true') {
+      const userCookie = getCookie('user');
+      if (userCookie) {
+        try {
+          setUser(JSON.parse(decodeURIComponent(userCookie)));
+          return;
+        } catch (e) { }
+      }
+      setUser(null);
+      return;
+    }
+
     try {
       const res = await fetch(`${import.meta.env.VITE_AUTH_SERVER_URL}/check-auth`, {
         method: 'GET',
         credentials: 'include',
       });
-      // console.log("NavigationBar: Fetched /check-auth response", res.json());
       const data = await res.json();
-      console.log("NavigationBar: /check-auth data =", data.logged_in);
       if (data && data.logged_in) {
         setUser(data.logged_in);
       } else {
@@ -89,55 +109,78 @@ function NavigationBar() {
   }, [menuVisible]);
 
   return (
-    <div className="navbar navbar-expand-md p-2">
-      <Link className="navbar-brand mx-md-4" to="">
-        <img src={logo} alt="VNR Wall Logo" className="logo" />
-      </Link>
+    <div className="navbar-wrapper w-full">
+      {import.meta.env.VITE_DEMO_MODE === 'true' && (
+        <div className="demo-banner bg-yellow-400 text-black text-center py-1 font-bold text-sm">
+          ⚠️ DEMO MODE ACTIVE - DATA WILL BE RESET WEEKLY
+        </div>
+      )}
+      <div className="navbar navbar-expand-md p-2">
+        <Link className="navbar-brand mx-md-4" to="">
+          <img src={logo} alt="VNR Wall Logo" className="logo" />
+        </Link>
 
-      <button
-        className="navbar-toggler ms-0"
-        type="button"
-        onClick={toggleMenu}
-      >
-        <span className="navbar-toggler-icon"></span>
-      </button>
+        <button
+          className="navbar-toggler ms-0"
+          type="button"
+          onClick={toggleMenu}
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-      <div
-        ref={navRef}
-        className={`custom-collapse navbar-collapse justify-content-end ${menuVisible ? 'showing' : ''}`}
-      >
-        <ul className="navbar-nav pr-5">
-          <li className="nav-item">
-            <Link className="nav-link" to="">
-              <FaHome className="nav-icon" /> Home
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className="nav-link" to="submit">
-              <FaEnvelopeOpenText className="nav-icon" /> Submit Info
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link className="nav-link" to="responses">
-              <FaListAlt className="nav-icon" /> View Responses
-            </Link>
-          </li>
-          <li className="nav-item">
-            
-            {user ? (
-              <button className="btn btn-primary px-3 mx-2" onClick={() => navigate('/profile')}>
-                <FaUser className="nav-icon" /> Profile
-              </button>
-            ) : (
-              <button className="btn btn-primary px-3 mx-2" onClick={() => navigate('/login')}>
-                <FaUser className="nav-icon" /> Login
-              </button>
-            )}
-          </li>
-          <li>
-            <p> {user} </p>
-          </li>
-        </ul>
+        <div
+          ref={navRef}
+          className={`custom-collapse navbar-collapse justify-content-end ${menuVisible ? 'showing' : ''}`}
+        >
+          <ul className="navbar-nav pr-5">
+            <li className="nav-item">
+              <Link className="nav-link" to="">
+                <FaHome className="nav-icon" /> Home
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="submit">
+                <FaEnvelopeOpenText className="nav-icon" /> Submit Info
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link className="nav-link" to="responses">
+                <FaListAlt className="nav-icon" /> View Responses
+              </Link>
+            </li>
+            <li className="nav-item">
+              {import.meta.env.VITE_DEMO_MODE === 'true' ? (
+                location.pathname !== '/login' && (
+                  <div className="d-flex align-items-center">
+                    {user && (
+                      <span className={`role-badge ${user.role}`}>
+                        {user.role === 'admin' ? '🛡 Admin' : '🎓 Student'}
+                      </span>
+                    )}
+                    <button className="btn btn-warning px-3 mx-2 fw-bold change-role-btn" onClick={() => {
+                      // Clear cookie in demo mode to force re-selection
+                      document.cookie = "user=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+                      window.dispatchEvent(new Event("user-logout"));
+                      navigate('/login');
+                    }}>
+                      <FaUser className="nav-icon" /> Change Role
+                    </button>
+                  </div>
+                )
+              ) : (
+                user ? (
+                  <button className="btn btn-primary px-3 mx-2" onClick={() => navigate('/profile')}>
+                    <FaUser className="nav-icon" /> Profile
+                  </button>
+                ) : (
+                  <button className="btn btn-primary px-3 mx-2" onClick={() => navigate('/login')}>
+                    <FaUser className="nav-icon" /> Login
+                  </button>
+                )
+              )}
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   );

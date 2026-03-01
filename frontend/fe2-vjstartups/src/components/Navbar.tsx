@@ -123,6 +123,19 @@ const Navbar = () => {
               >
                 Club
               </Link>
+              {location.pathname !== "/login" && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="border-vj-primary text-vj-primary hover:bg-transparent hover:text-vj-primary transition-all duration-300 font-bold px-4 py-2 text-sm ml-5 hover:scale-105 active:scale-95"
+                  onClick={() => {
+                    navigate("/login");
+                    setIsOpen(false);
+                  }}
+                >
+                  Change Role
+                </Button>
+              )}
             </nav>
 
             {/* Actions */}
@@ -131,41 +144,7 @@ const Navbar = () => {
 
               {/* Desktop Actions */}
               <div className="hidden md:flex items-center space-x-4">
-                {user ? (
-                  <>
-                    <div className="flex items-center space-x-3">
-                      <img
-                        src={user.picture || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || 'User')}&background=random`}
-                        alt={user.name || 'User'}
-                        className="w-8 h-8 rounded-full border-2 border-vj-accent/20 object-cover"
-                      />
-                      <span
-                        className="text-sm font-medium text-vj-primary max-w-[120px] truncate"
-                        title={user.name}
-                      >
-                        {truncateName(user.name, 15)}
-                      </span>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-vj-muted hover:text-vj-primary"
-                      onClick={handleLogout}
-                    >
-                      Logout
-                    </Button>
-                  </>
-                ) : (
-                  <Link to="/login">
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="text-vj-muted hover:text-vj-primary"
-                    >
-                      Login
-                    </Button>
-                  </Link>
-                )}
+                {/* Action buttons moved to main nav as per request */}
               </div>
 
               {/* Mobile Menu */}
@@ -241,52 +220,23 @@ const Navbar = () => {
                       >
                         Club
                       </Link>
+                      {location.pathname !== "/login" && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="w-full justify-center border-vj-primary text-vj-primary hover:bg-transparent hover:text-vj-primary transition-all duration-300 font-bold mt-4 py-2 text-sm hover:scale-105 active:scale-95"
+                          onClick={() => {
+                            navigate("/login");
+                            setIsOpen(false);
+                          }}
+                        >
+                          Change Role
+                        </Button>
+                      )}
 
                       {/* Mobile Actions */}
                       <div className="pt-4 border-t border-border">
-                        {user ? (
-                          <>
-                            <div className="flex items-center space-x-3 mb-4">
-                              <img
-                                src={user.picture || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || 'User')}&background=random`}
-                                alt={user.name || 'User'}
-                                className="w-10 h-10 rounded-full border-2 border-vj-accent/20 object-cover"
-                              />
-                              <div className="flex-1 min-w-0">
-                                <p
-                                  className="font-medium text-sm truncate"
-                                  title={user.name || ''}
-                                >
-                                  {truncateName(user.name || '', 20)}
-                                </p>
-                                <p
-                                  className="text-xs text-muted-foreground truncate"
-                                  title={user.email || ''}
-                                >
-                                  {user.email && user.email.length > 25 ? `${user.email.substring(0, 22)}...` : user.email || ''}
-                                </p>
-                              </div>
-                            </div>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="w-full justify-start text-vj-muted hover:text-vj-primary"
-                              onClick={handleLogout}
-                            >
-                              Logout
-                            </Button>
-                          </>
-                        ) : (
-                          <Link to="/login" onClick={handleNavClick}>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="w-full justify-start text-vj-muted hover:text-vj-primary"
-                            >
-                              Login
-                            </Button>
-                          </Link>
-                        )}
+                        {/* Mobile action button removed as per request */}
                       </div>
                     </nav>
                   </SheetContent>

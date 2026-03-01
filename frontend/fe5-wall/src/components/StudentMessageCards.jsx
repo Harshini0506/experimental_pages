@@ -1,10 +1,10 @@
 
 import React, { useState, useEffect } from 'react';
-import { Calendar, ChevronDown, ChevronUp, Star } from 'lucide-react';
+import { Calendar, ChevronDown, ChevronUp, Star, CheckCircle, Shield } from 'lucide-react';
 import axios from 'axios';
 import '../styles/StudentMessagesCards.css';
 
-const StudentMessageCard = ({ data, onStatusUpdate }) => {
+const StudentMessageCard = ({ data, onStatusUpdate, isAdmin }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   const getStatusColor = (status) => {
@@ -77,15 +77,15 @@ const StudentMessageCard = ({ data, onStatusUpdate }) => {
           </div>
           <div className="source-details">
             <div className="detail-row">
-              <span className="label">Platform:</span> 
+              <span className="label">Platform:</span>
               <span className="platform-badge">{data.platform}</span>
             </div>
             <div className="detail-row">
-              <span className="label">Sender:</span> 
+              <span className="label">Sender:</span>
               <span className="sender-name">{data.sender}</span>
             </div>
             <div className="detail-row">
-              <span className="label">Contact:</span> 
+              <span className="label">Contact:</span>
               <span className="contact-info">{data.contact}</span>
             </div>
           </div>
@@ -98,15 +98,14 @@ const StudentMessageCard = ({ data, onStatusUpdate }) => {
           <div className="feedback-details">
             <div className="detail-row">
               <span className="label">Responded Status:</span>
-              <span className={`response-status ${
-                data.responseStatus === 'Yes' ? 'status-yes' : 
+              <span className={`response-status ${data.responseStatus === 'Yes' ? 'status-yes' :
                 data.responseStatus === 'No' ? 'status-no' : 'status-considering'
-              }`}>
+                }`}>
                 {data.responseStatus}
               </span>
             </div>
             <div className="detail-row">
-              <span className="label">Details Shared:</span> 
+              <span className="label">Details Shared:</span>
               <span className="details-shared">{data.personalDetails}</span>
             </div>
             <div className="detail-row">
@@ -131,17 +130,33 @@ const StudentMessageCard = ({ data, onStatusUpdate }) => {
         {data.tags && data.tags.length > 0 && (
           <div className="tags-container">
             {data.tags.map((tag, index) => (
-              <span key={index} className={`tag ${
-                tag === 'Urgent' ? 'tag-urgent' :
+              <span key={index} className={`tag ${tag === 'Urgent' ? 'tag-urgent' :
                 tag === 'Info Incomplete' ? 'tag-incomplete' :
-                'tag-default'
-              }`}>
+                  'tag-default'
+                }`}>
                 {tag}
               </span>
             ))}
           </div>
         )}
       </div>
+
+      {isAdmin && data.status === 'inreview' && (
+        <div className="admin-actions-bar">
+          <button
+            className="admin-btn verify-genuine"
+            onClick={() => onStatusUpdate(data.id, 'genuine')}
+          >
+            <CheckCircle size={16} /> Verify as Genuine
+          </button>
+          <button
+            className="admin-btn mark-fake"
+            onClick={() => onStatusUpdate(data.id, 'fake')}
+          >
+            <Shield size={16} /> Mark as Fake
+          </button>
+        </div>
+      )}
 
       {/* Enhanced hover effect overlay */}
       <div className="card-overlay"></div>

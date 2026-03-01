@@ -7,7 +7,7 @@ const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 // Demo Users
 const demoUsers = [
   { id: 'd1', name: 'Student One', email: 'student1.demo@vjstartup.com', role: 'student1', picture: 'https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&q=80&w=400&h=400' },
-  { id: 'd2', name: 'Student Two', email: 'student2.demo@vjstartup.com', role: 'student 2', picture: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=400&h=400' }
+  { id: 'd2', name: 'Student Two', email: 'student2.demo@vjstartup.com', role: 'student2', picture: 'https://t3.ftcdn.net/jpg/06/23/84/22/360_F_623842281_ECGgEpMEkQdH83gbmexIn5l3ACl7V3M0.jpg' }
 ];
 
 router.get('/demo-users', (req, res) => {
